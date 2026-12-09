@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Custom scrollbars for editor panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* A4 Page Specifications (Standard 210mm x 297mm) */
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  background-color: #ffffff;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+}
+
+/* 100% Flawless Print Styles - Prints ONLY the Resume Canvas in exact A4 */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Hide entire application shell: headers, navbars, editor panel, modals, buttons */
+  header, nav, aside, .no-print, button, input, select, textarea {
+    display: none !important;
+  }
+
+  /* Hide everything inside root by default */
+  #root > div > div:not(:has(#resume-print-area)),
+  #root > div > main > div > div:first-child {
+    display: none !important;
+  }
+
+  /* Target container for live preview */
+  div:has(> #resume-print-area) {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  /* Ensure #resume-print-area is pristine, centered, exact A4, with 100% vector colors */
+  #resume-print-area {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    transform: none !important;
+    background-color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    page-break-after: auto;
+    page-break-inside: auto;
+  }
+
+  #resume-print-area * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}
